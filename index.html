@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine for Des</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary-purple: #4a2a77;
+            --bg-color: #f9f5ff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#dcd0ff 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 {
+            color: var(--primary-purple);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .gif-container {
+            height: 180px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gif-container img {
+            max-height: 100%;
+        }
+
+        .btn-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            height: 50px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: var(--primary-purple);
+            color: white;
+            z-index: 10;
+        }
+
+        #noBtn {
+            background-color: white;
+            color: var(--primary-purple);
+            border: 2px solid #eee;
+            position: relative;
+        }
+
+        .fries-quote {
+            margin-top: 40px;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .from-tag {
+            font-weight: bold;
+            color: var(--primary-purple);
+            margin-top: 5px;
+        }
+
+        /* Speech Bubbles */
+        .bubble {
+            position: absolute;
+            background: white;
+            border: 2px solid #333;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            display: none;
+            pointer-events: none;
+            z-index: 100;
+        }
+        
+        .bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            border-width: 8px 8px 0;
+            border-style: solid;
+            border-color: #333 transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="gif-container">
+            <img id="mainGif" src="https://media.tenor.com/7S8V-A69660AAAAi/milk-and-mocha-bear-couple.gif" alt="cute bear">
+        </div>
+
+        <h1 id="question">Des, will you be my Valentine?</h1>
+
+        <div class="btn-wrapper">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+
+        <div class="fries-quote">
+            🧸 🍟<br>
+            "I love you just the way I love my fries"<br>
+            <div class="from-tag">From Samosa 🥰🥰</div>
+        </div>
+
+        <div id="bubble1" class="bubble">Nooooo 😭</div>
+        <div id="bubble2" class="bubble">Choose wisely!</div>
+    </div>
+
+    <audio id="music" loop>
+        <source src="https://www.myinstants.com/media/sounds/from-eden-clip.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainGif = document.getElementById('mainGif');
+        const question = document.getElementById('question');
+        const b1 = document.getElementById('bubble1');
+        const b2 = document.getElementById('bubble2');
+        const music = document.getElementById('music');
+
+        // Movement Logic
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton);
+
+        function moveButton() {
+            // Change GIF to the sad/crying one when hovering No
+            mainGif.src = "https://media.tenor.com/7D97H_66V-0AAAAi/milk-and-mocha-sad.gif";
+            
+            // Move the button away
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Show popups randomly
+            showPopups(x, y);
+        }
+
+        function showPopups(x, y) {
+            b1.style.display = 'block';
+            b1.style.left = (x + 50) + 'px';
+            b1.style.top = (y - 40) + 'px';
+
+            setTimeout(() => {
+                b2.style.display = 'block';
+                b2.style.left = (x - 60) + 'px';
+                b2.style.top = (y + 40) + 'px';
+            }, 200);
+
+            setTimeout(() => {
+                b1.style.display = 'none';
+                b2.style.display = 'none';
+            }, 1000);
+        }
+
+        // Acceptance Logic
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "Yay! See you on the 14th! ❤️";
+            mainGif.src = "https://media.tenor.com/7b7S_S_f98YAAAAi/milk-and-mocha-bear-hearts.gif";
+            noBtn.style.display = 'none';
+            
+            // Play From Eden
+            music.play();
+
+            // Heart Confetti
+            const end = Date.now() + (15 * 1000);
+            const colors = ['#4a2a77', '#ff69b4', '#ffffff'];
+
+            (function frame() {
+              confetti({
+                particleCount: 3,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: colors
+              });
+              confetti({
+                particleCount: 3,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: colors
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+        });
+    </script>
+</body>
+</html>
